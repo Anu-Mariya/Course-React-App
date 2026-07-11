@@ -5,14 +5,20 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import AddCourse from './Components/AddCouse'
 import ViewAllCourse from './Components/ViewAllCourse'
+import NavigationBar from './Components/NavigationBar'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <AddCourse />
-      <ViewAllCourse />
+      <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<AddCourse />} />
+        <Route path="/view" element={<ViewAllCourse />} />
+      </Routes>
+      </BrowserRouter>
     </>
   )
 }
